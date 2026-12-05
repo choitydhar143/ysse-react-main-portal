@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "api": "json-server --watch db.json --port 3001",
+    "dev:all": "concurrently \"npm run api\" \"npm run dev\""
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -20,6 +22,8 @@
     "vite": "^5.4.11",
     "gh-pages": "^6.2.0",
     "tailwindcss": "^4.1.17",
-    "@tailwindcss/vite": "^4.1.17"
+    "@tailwindcss/vite": "^4.1.17",
+    "json-server": "^0.17.4",
+    "concurrently": "^9.1.0"
   }
 }

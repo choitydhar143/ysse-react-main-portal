@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 
 const links = [
-  ['Home', '/'], ['About', '/about'], ['Notices', '/notices'],
+  ['Home', '/'], ['About', '/about'], ['Notices', '/notices'], ['Events', '/events'],
   ['Programs', '/programs'], ['Learning Catalog', '/learning-catalog'],
 ];
 const navClass = ({ isActive }) => `rounded-full px-3 py-2 text-sm font-semibold transition-colors ${isActive ? 'bg-emerald-50 text-emerald-800' : 'text-slate-600 hover:bg-slate-50 hover:text-emerald-800'}`;
