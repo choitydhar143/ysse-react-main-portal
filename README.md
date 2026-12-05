@@ -1,100 +1,172 @@
+# YSSE Main Portal — Week 9 (Dynamic Notices & Events)
 
-# YSSE Main Portal
+A continuation of the Week 8 YSSE Main Portal. The existing React + Vite + Tailwind CSS design, React Router navigation and other pages are retained. The Notice and Event content is now retrieved from a local JSON Server REST API using the browser Fetch API.
 
-### Week 8 – React Router & Tailwind CSS Project
-
-A responsive multi-page website concept for YSSE (Young Social Entrepreneurs), designed to showcase youth-focused learning, leadership, programmes, announcements, and learning opportunities.
-
-## Live Website
-
-[Visit the Live Website](https://choitydhar143.github.io/ysse-react-main-portal/)
-
-## GitHub Repository
-
-[View Source Code](https://github.com/choitydhar143/ysse-react-main-portal)
+> **Important content note:** All notice and event records in `db.json` are fictional demonstration data created for this assignment. They are not verified or official YSSE announcements, programmes or events. Replace them only with approved organisational information before public use.
 
 ## Features
 
-- Responsive Home page
-- About YSSE page
-- Notices and announcements page
-- Programs listing page
-- Individual Program Details page
-- Learning Catalog with search and filtering options
-- Contact page with form validation
-- Responsive navigation menu
-- Mobile-friendly layout
+- Existing Week 8 Home, About, Notices, Programs, Program Details, Learning Catalog and Contact pages retained.
+- New Events page and navigation link.
+- JSON Server API endpoints: `GET /notices` and `GET /events`.
+- Fetch API requests through `src/services/api.js`.
+- `useState` and `useEffect` implemented in reusable `useNotices` and `useEvents` hooks.
+- Reusable `NoticeCard` and `EventCard` components.
+- Loading skeleton, friendly error state with Retry, and separate empty states.
+- Notice search by title and description; category filter; reset and no-results message.
+- Event category and Upcoming/Past filters; reset and no-matching-results message.
+- Homepage displays the latest three notices and up to three upcoming events.
+- Responsive Tailwind CSS layouts for mobile, tablet and desktop.
+- No jQuery, Redux, direct DOM manipulation or external UI component framework.
 
-## Technologies Used
+## Technology
 
-- React.js
-- Vite
-- Tailwind CSS
-- React Router DOM
-- JavaScript
-- CSS
+- React 18
+- Vite 5
+- React Router DOM 6
+- Tailwind CSS 4
+- JavaScript (ES Modules and JSX)
+- JSON Server 0.17.4 (development mock REST API)
 
-## Project Structure
+## Requirements
 
-```text
-ysse-react-main-portal/
-├── public/
-├── src/
-│   ├── components/
-│   ├── data/
-│   ├── layouts/
-│   ├── pages/
-│   ├── App.jsx
-│   ├── App.css
-│   ├── index.css
-│   └── main.jsx
-├── index.html
-├── package.json
-├── package-lock.json
-├── vite.config.js
-└── README.md
-```
+- Node.js 18 or later
+- npm
 
-## Installation and Setup
+## Installation
 
-1. Clone the repository:
-
-```bash
-git clone https://github.com/choitydhar143/ysse-react-main-portal.git
-```
-
-2. Navigate to the project directory:
-
-```bash
-cd ysse-react-main-portal
-```
-
-3. Install dependencies:
+Open a terminal in the project root and run:
 
 ```bash
 npm install
 ```
 
-4. Start the development server:
+## Run the API and website
+
+Open **Terminal 1** and start JSON Server:
+
+```bash
+npm run api
+```
+
+The API runs at `http://localhost:3001`.
+
+Open **Terminal 2** and start Vite:
 
 ```bash
 npm run dev
 ```
 
-5. Build the project:
+Open the local URL printed by Vite (normally `http://localhost:5173/`).
+
+### API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `http://localhost:3001/notices` | Retrieve all sample notices |
+| GET | `http://localhost:3001/events` | Retrieve all sample events |
+
+The data is stored in the root `db.json` file. React components do **not** import this file. They retrieve the records over HTTP using Fetch API.
+
+### Optional: run both servers in one command
+
+```bash
+npm run dev:all
+```
+
+This uses `concurrently` to start the API and Vite together.
+
+## API configuration
+
+By default, the frontend uses `http://localhost:3001`. To use a different API base URL:
+
+1. Copy `.env.example` to `.env`.
+2. Change `VITE_API_BASE_URL` to your API URL.
+3. Restart the Vite development server.
+
+Example:
+
+```env
+VITE_API_BASE_URL=http://localhost:3001
+```
+
+Do not put private credentials or secrets in Vite environment variables.
+
+## Project structure
+
+```text
+ysse-react-main-portal/
+├── db.json
+├── .env.example
+├── package.json
+├── README.md
+└── src/
+    ├── components/
+    │   ├── NoticeCard.jsx
+    │   ├── EventCard.jsx
+    │   ├── LoadingState.jsx
+    │   ├── ErrorState.jsx
+    │   └── EmptyState.jsx
+    ├── hooks/
+    │   ├── useNotices.js
+    │   └── useEvents.js
+    ├── services/
+    │   └── api.js
+    ├── pages/
+    │   ├── Home.jsx
+    │   ├── Notices.jsx
+    │   └── Events.jsx
+    ├── layouts/
+    ├── data/
+    ├── App.jsx
+    └── main.jsx
+```
+
+## How the data flow works
+
+1. A page mounts and calls its custom data hook.
+2. The hook uses `useEffect` to start an asynchronous request.
+3. `fetch()` sends an HTTP GET request to JSON Server.
+4. The API service checks `response.ok` and parses the JSON response.
+5. React state is updated with the returned array.
+6. The page conditionally renders loading, error, empty or data content.
+7. Search and filters calculate the visible records from the API data.
+
+## Test checklist
+
+- [ ] Start JSON Server and confirm `/notices` returns JSON.
+- [ ] Confirm `/events` returns JSON.
+- [ ] Open the Home page and check the latest notices and upcoming events.
+- [ ] Open Notices; search by a word in a title and in a description.
+- [ ] Select a notice category and verify search + category work together.
+- [ ] Search for a term that does not exist and verify the no-results state.
+- [ ] Reset the notice filters.
+- [ ] Open Events; filter by category and Upcoming/Past status.
+- [ ] Reset event filters and test a combination with no matching events.
+- [ ] Stop JSON Server, reload a page and verify the error message and Retry button.
+- [ ] Restart JSON Server and use Retry.
+- [ ] Temporarily set either array in `db.json` to `[]` and verify the correct empty state; restore the sample data afterward.
+- [ ] Test at desktop, tablet and mobile widths.
+
+## Testing loading, error and empty states
+
+**Loading:** Reload a page while the API is running. The skeleton appears while the request is pending. For a visible demonstration screenshot, use browser DevTools Network throttling and reload.
+
+**Error:** Stop the JSON Server process, then reload Home, Notices or Events. The page displays a friendly error and Retry button. Restart the API and press Retry.
+
+**Empty:** Temporarily change `"notices": [...]` or `"events": [...]` in `db.json` to an empty array (`[]`), reload the corresponding page, and capture the empty state. Restore the original sample data after taking the screenshot.
+
+## Production build
 
 ```bash
 npm run build
+npm run preview
 ```
 
-## Deployment
+## GitHub Pages note
 
-The project is deployed using GitHub Pages.
+The existing Vite base path is configured for the Week 8 repository `ysse-react-main-portal`. The local JSON Server API at `localhost:3001` is intended for development and is not accessible to visitors on GitHub Pages. For a live hosted demo, deploy the API to a public backend/mock API host and set `VITE_API_BASE_URL` to that public API URL before building. Do not claim the hosted site is fully API-connected until this is configured and tested.
 
-## Note
+## GitHub submission
 
-This project contains illustrative sample content created for the assignment. The contact form is a front-end demonstration and does not send or store messages because no backend is connected.
-
----
-**Project:** YSSE Main Portal  
-**Assignment:** Week 8 – React & Tailwind CSS
+Do not upload `node_modules/` or `dist/`. Commit the source code, `db.json`, `.env.example` and README. Keep `.env` out of Git.
